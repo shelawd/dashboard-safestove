@@ -1,26 +1,111 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  /* SafeStove Color Palette */
+  --color-primary:       #1FBF62;   /* Sage green */
+  --color-primary-dark:  #6B705C;   /* Dark olive (Tertiary) */
+  --color-primary-light: #D4E0C4;   /* Light sage */
+  --color-secondary:     #F39D11;   /* Warm peach */
+  --color-secondary-dark:#F39D11;   /* Deep peach */
+  --color-tertiary:      #6B705C;   /* Dark olive text */
+  --color-neutral:       #FDFCFB;   /* Cream white */
+  --color-surface:       #F5F2ED;   /* Card background */
+  --color-surface-2:     #EDE9E1;   /* Slightly deeper surface */
+  --color-border:        #E2DDD5;   /* Subtle border */
+
+  --color-background: var(--color-neutral);
+  --color-foreground: var(--color-tertiary);
+
+  /* Status colors */
+  --color-safe:          #1FBF62;
+  --color-safe-light:    #EEF4E8;
+  --color-warning:       #F39D11;
+  --color-warning-light: #FAF0E4;
+  --color-danger:        #FF0000;
+  --color-danger-light:  #FDECEA;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #D7D7D7;
+  --foreground: #6B705C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar — earthy style */
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #D4C9BB transparent;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #D4C9BB;
+  border-radius: 2px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C0B5A8;
+}
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #E2DDD5;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1FBF62;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(163, 177, 138, 0.4);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1FBF62;
+  cursor: pointer;
+  border: none;
 }
